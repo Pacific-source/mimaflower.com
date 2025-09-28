@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIMA FLOWER SERVICE ORGANIZE — Fleurs & Événements</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Décoration florale et organisation d'événements — bouquets, mariages, entreprises. MIMA FLOWER SERVICE ORGANIZE." />
+  <style>
+    :root{
+      --bg:#ffffff;              /* blanc */
+      --card:#ffffff;            /* surfaces blanches */
+      --muted:#4a6a8c;           /* bleu grisé pour textes secondaires */
+      --accent:#0a3a82;          /* bleu foncé */
+      --accent-2:#4fc3f7;        /* bleu ciel */
+      --glass: rgba(79,195,247,0.12); /* léger fond bleu ciel translucide */
+      --radius:14px;
+      --shadow: 0 8px 24px rgba(10,58,130,0.08);
+      font-family: 'Inter',system-ui,Segoe UI,Roboto,Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: var(--bg);
+      color:#0b0f14;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+    .container{max-width:1200px;margin:0 auto}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;object-fit:contain;display:block;background:#ffffff}
+    nav a{color:var(--accent);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a.cta{background:linear-gradient(90deg,var(--accent-2),var(--accent));padding:10px 16px;border-radius:10px;color:#fff}
+
+    /* Search container */
+    .search-container{position:relative;display:flex;align-items:center}
+    .search-toggle{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid rgba(10,58,130,0.12);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;font-size:16px}
+    .search-toggle:hover{background:var(--accent-2);color:#fff;transform:scale(1.05)}
+    .search-expanded{position:absolute;top:50px;right:0;background:var(--card);border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(10,58,130,0.12);padding:12px;display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(-10px) scale(0.95);pointer-events:none;transition:all 0.3s ease;z-index:10;min-width:280px}
+    .search-expanded.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    .search-expanded input{flex:1;padding:8px 12px;border-radius:8px;border:1px solid rgba(10,58,130,0.18);font-size:14px;outline:none}
+    .search-expanded input:focus{border-color:var(--accent-2)}
+    .search-expanded .btn{padding:8px 12px;font-size:13px;white-space:nowrap}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+    .hero-card{background:var(--card);padding:28px;border-radius:18px;box-shadow:var(--shadow)}
+    .eyebrow{color:var(--accent-2);font-weight:700}
+    h1{font-size:34px;margin:6px 0 10px}
+    p.lead{color:var(--muted);line-height:1.5}
+    .cta-row{margin-top:16px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#fff}
+    .btn-ghost{background:transparent;border:1px solid rgba(10,58,130,0.18);color:var(--accent)}
+
+    /* Hero image card */
+    .hero-preview{border-radius:18px;height:320px;position:relative;overflow:hidden;background:#eaf4ff}
+    .hero-preview img,.hero-preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,58,130,0.08),rgba(10,58,130,0.45));pointer-events:none}
+    .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#ffffff;color:#0b0f14;border:0;border-radius:999px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+    .hero-arrow.left{left:10px}
+    .hero-arrow.right{right:10px}
+    .badge{position:absolute;left:18px;bottom:18px;background:linear-gradient(90deg,var(--accent-2),var(--accent));padding:10px 14px;border-radius:12px;border:1px solid rgba(10,58,130,0.25);color:#ffffff;font-weight:800;text-shadow:none;box-shadow:none}
+
+    /* Products */
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:14px;box-shadow: 0 6px 18px rgba(10,58,130,0.08);border:1px solid rgba(10,58,130,0.10);transition:transform .25s ease, box-shadow .25s ease}
+    .card:hover{transform:translateY(-6px);box-shadow: 0 14px 36px rgba(10,58,130,0.16)}
+    .product-img{height:150px;border-radius:12px;background-size:cover;background-position:center;margin-bottom:12px}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Cart modal */
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;border-radius:999px;padding:4px 8px;font-weight:700;font-size:13px}
+    .drawer{position:fixed;right:24px;top:24px;width:360px;max-width:calc(100% - 48px);background:var(--card);padding:18px;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(10,58,130,0.12);transform:translateY(-10px);opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease}
+    .drawer.open{opacity:1;transform:translateY(0);pointer-events:auto}
+    .drawer h3{margin:0 0 12px}
+    .line{height:1px;background:rgba(10,58,130,0.12);margin:12px 0}
+    .cart-item{display:flex;gap:12px;align-items:center}
+    .cart-thumb{width:62px;height:48px;border-radius:8px;background-size:cover;background-position:center}
+    .qty{display:flex;gap:6px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Quick view modal */
+    .modal{position:fixed;inset:0;background:rgba(10,15,30,0.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:50}
+    .modal.open{display:flex}
+    .modal-card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);width:min(720px,100%);overflow:hidden;border:1px solid rgba(10,58,130,0.12)}
+    .modal-body{display:grid;grid-template-columns:260px 1fr}
+    .modal-media{background-size:cover;background-position:center;min-height:220px}
+    .modal-content{padding:16px}
+    .modal-actions{display:flex;gap:8px;margin-top:12px}
+    @media(max-width:700px){.modal-body{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{margin-top:34px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-preview{height:220px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img class="logo" src="logo.jpg.jpg" alt="MIMA FLOWER logo" />
+        <div>
+          <div style="font-weight:800">MIMA FLOWER SERVICE ORGANIZE</div>
+          <div class="small" style="color:var(--muted);font-size:13px">Fleurs • Décoration d'événements • Livraison</div>
+        </div>
+      </div>
+      <nav style="display:flex;align-items:center;gap:18px">
+        <div class="search-container">
+          <div class="search-toggle" id="search-toggle">🔍</div>
+          <div class="search-expanded" id="search-expanded">
+            <input id="search-input" type="text" placeholder="ID, nom ou prix..." />
+            <button id="search-btn" class="btn btn-ghost">Rechercher</button>
+          </div>
+        </div>
+        <a href="#produits">Services</a>
+        <a href="#a-propos">À propos</a>
+        <a class="cta" id="open-cart" href="javascript:void(0)">Devis <span id="cart-count" class="cart-count" style="display:none">0</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">Événements & Fleurs</div>
+          <h1>Décoration florale et organisation d'événements, sur mesure</h1>
+          <p class="lead">Bouquets, mariages, anniversaires, événements d'entreprise et célébrations — création et livraison par notre équipe.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" onclick="scrollToProducts()">Voir les produits</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('a-propos').scrollIntoView({behavior:'smooth'})">En savoir plus</button>
+          </div>
+
+          
+        </div>
+
+        <div>
+          <div class="hero-preview">
+            <div id="hero-media-slot"></div>
+            <button class="hero-arrow left" id="hero-prev" aria-label="Précédent">‹</button>
+            <button class="hero-arrow right" id="hero-next" aria-label="Suivant">›</button>
+            <div class="badge">GALLERY</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="produits">
+        <div class="section-title">
+          <h2>Nos services & bouquets</h2>
+          <div class="small">Sélection florale — cliquez pour ajouter au devis</div>
+        </div>
+
+        <div class="grid" id="product-grid"></div>
+
+        <div class="hero-card" style="margin-top:18px">
+          <h3>Nos tarifs & services détaillés</h3>
+          <div class="grid" style="margin-top:8px">
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">For bouquets (Roses)</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14;columns:2;column-gap:24px">
+                <li>8 Roses : 5k</li>
+                <li>15 Roses : 10k</li>
+                <li>18 Roses : 12k</li>
+                <li>22 Roses : 15k</li>
+                <li>25 Roses : 18k</li>
+                <li>36 Roses : 20k</li>
+                <li>42 Roses : 22k</li>
+                <li>55 Roses : 25k</li>
+                <li>70 Roses : 30k</li>
+                <li>90 Roses : 35k</li>
+                <li>104 Roses : 40k</li>
+                <li>125 Roses : 42k</li>
+                <li>150 Roses : 48k</li>
+                <li>180 Roses : 53k</li>
+                <li>200 Roses : 55k</li>
+                <li>300 Roses : 72k</li>
+                <li>400 Roses : 90k</li>
+                <li>500 Roses : 110k</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">For bouquet accompanied</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14">
+                <li>Chocolate + Flowers : 30k</li>
+                <li>Wine + Flowers : 40k</li>
+                <li>Chocolate + Flowers + Wine : 50k</li>
+              </ul>
+              <div class="small" style="margin-top:10px;color:var(--muted)">Delivery : 1,500 RWF</div>
+            </div>
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">MONEY BOUQUET</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14">
+                <li>From 10k to 29k : 8,000 RWF</li>
+                <li>From 30k to 59k : 15,000 RWF</li>
+                <li>From 60k to 79k : 30,000 RWF</li>
+                <li>From 80k to 100k : 50,000 RWF</li>
+              </ul>
+          </div>
+          </div>
+          
+
+          <div class="grid" style="margin-top:18px">
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">1. Flowers</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14">
+                <li>bouquet of flowers</li>
+                <li>Money bouquet</li>
+                <li>pot de fleurs</li>
+                <li>and other package</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">2. Event</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14">
+                <li>Surprise</li>
+                <li>Loves</li>
+                <li>Valentin</li>
+                <li>Mriage surprise</li>
+                <li>And other</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">3. Décoration</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14">
+                <li>Conférence</li>
+                <li>Birthday</li>
+                <li>Meeting</li>
+                <li>Graduation</li>
+                <li>And others</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="margin:0 0 8px;color:var(--accent)">4. Others</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:#0b0f14">
+                <li>Welcoming and word for welcoming</li>
+                <li>Digital Marketing (Pub)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <div class="hero-card">
+          <h3>Contact</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+            <a href="https://instagram.com/mimah_service250" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none">Instagram @mimah_service250</a>
+            <a href="https://instagram.com/mimahbanza_243" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Instagram @mimahbanza_243</a>
+            <a href="https://www.tiktok.com/@mimah_service250?_t=ZM-905GJIYQPvs&_r=1" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">TikTok @mimah_service250</a>
+            <a href="https://www.tiktok.com/@child_of_god457?_t=ZM-905GNVSbQk8&_r=1" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">TikTok @child_of_god457</a>
+            <a href="https://wa.me/250791903407?text=Bonjour%2C%20je%20souhaite%20des%20d%C3%A9tails%20sur%20vos%20services%20MIMA%20FLOWER%20SERVICE%20ORGANIZE." target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">WhatsApp +250 791 903 407</a>
+          </div>
+          <div class="small" style="margin-top:10px;color:var(--muted)">Suivez‑nous pour voir les derniers bouquets. Vous pouvez nous envoyer le lien d’une photo Instagram pour l’utiliser comme image de produit.</div>
+        </div>
+      </section>
+
+      <section id="a-propos" style="margin-top:28px">
+        <div class="hero-card">
+          <h3>À propos de nous</h3>
+          <p class="small" style="color:var(--muted)">MIMA FLOWER SERVICE ORGANIZE crée des ambiances florales élégantes pour mariages, entreprises et célébrations. De la conception à l'installation, nous vous accompagnons avec des créations fraîches et soignées.</p>
+        </div>
+      </section>
+
+      
+
+      
+
+    </main>
+
+    <footer>
+      <div class="small" style="margin-top:6px;color:var(--muted)">Adresse : GIKONDO • Tél : +250 791 903 407</div>
+      <div class="small">© 2025 MIMA FLOWER SERVICE ORGANIZE — Tous droits réservés • Kigali, Rwanda</div>
+      
+    </footer>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart" class="drawer" aria-hidden="true">
+    <h3>Votre devis</h3>
+    <div id="cart-items"></div>
+    <div class="line"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="small">Estimation</div><div id="cart-total" style="font-weight:800">0 RWF</div></div>
+    <div id="cust-block" style="margin-top:12px;display:none;gap:8px">
+      <div style="display:grid;gap:8px">
+        <input id="cust-name-drawer" type="text" placeholder="Nom complet" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        <input id="cust-phone-drawer" type="text" placeholder="WhatsApp (+250######### )" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        <input id="cust-email-drawer" type="email" placeholder="Email (optionnel)" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        <input id="cust-country-drawer" type="text" placeholder="Pays" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        <input id="cust-city-drawer" type="text" placeholder="Ville" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        <input id="cust-district-drawer" type="text" placeholder="Quartier" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        <input id="cust-avenue-drawer" type="text" placeholder="Avenue" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+      </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn btn-primary" id="confirm-send-drawer">Envoyer sur WhatsApp</button>
+        <button class="btn btn-ghost" onclick="toggleCart(false)">Fermer</button>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px" id="checkout-row">
+      <button class="btn btn-primary" id="checkout">Envoyer la demande</button>
+      <button class="btn btn-ghost" onclick="toggleCart(false)">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div id="quick" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-body">
+        <div id="quick-media" class="modal-media"></div>
+        <div class="modal-content">
+          <h3 id="quick-title" style="margin:0 0 6px"></h3>
+          <div id="quick-price" class="price"></div>
+          <div id="quick-desc" class="small" style="margin-top:6px"></div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="quick-add">Ajouter au devis</button>
+            <button class="btn btn-ghost" id="quick-close">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Identity Modal (Centered) -->
+  <div id="identity" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-content" style="padding:16px">
+        <h3 style="margin:0 0 12px">Vos coordonnées</h3>
+        <div style="display:grid;gap:8px">
+          <input id="cust-name" type="text" placeholder="Nom complet" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+          <input id="cust-phone" type="text" placeholder="WhatsApp (+250#########)" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+          <input id="cust-email" type="email" placeholder="Email (optionnel)" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+          <input id="cust-country" type="text" placeholder="Pays" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+          <input id="cust-city" type="text" placeholder="Ville" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+          <input id="cust-district" type="text" placeholder="Quartier" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+          <input id="cust-avenue" type="text" placeholder="Avenue" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(10,58,130,0.18)" />
+        </div>
+        <div class="modal-actions" style="margin-top:12px">
+          <button class="btn btn-primary" id="confirm-send-identity">Envoyer sur WhatsApp</button>
+          <button class="btn btn-ghost" id="identity-close">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pour changer les photos: modifiez la valeur "img" de chaque élément ci-dessous
+    // en collant votre propre lien d'image (ex: une photo Instagram CDN ou Google Drive public)
+    const products = [
+      // Bouquets de roses (tarifs de l'affiche)
+      {id:101, title:'Bouquet 8 Roses', price:5000, desc:'Bouquet de 8 roses', img:'image (29).jpg'},
+      {id:103, title:'Bouquet 15 Roses', price:12000, desc:'Bouquet de 15 roses', img:'image (62).jpg'},
+      {id:104, title:'Bouquet 70 Roses', price:30000, desc:'Bouquet de 70 roses', img:'image (58).jpg'},
+      {id:102, title:'Bouquet 18 Roses', price:12000, desc:'Bouquet de 18 roses', img: 'image (5).jpg'},
+      {id:107, title:'Bouquet 36 Roses', price:20000, desc:'Bouquet de 36 roses', img:'image (8).jpg'},
+      {id:108, title:'Bouquet 30 Roses + Gateaux ', price:55000, desc:'Bouquet de 30 roses + Gateaux ', img:'image (34).jpg'},
+      {id:109, title:'Bouquet 25 Roses', price:18000, desc:'Bouquet de 25 roses', img:'image (10).jpg'},
+      {id:111, title:'Bouquet Argent 50000frw ', price:15000, desc:'Bouquet Argent 50000frw', img:'image (12).jpg'},
+      {id:112, title:'Bouquet saint valatin 15 Roses', price:10000, desc:'Bouquet saint valatin 15 Roses', img:'image (13).jpg'},
+      {id:113, title:'Bouquet 55 Roses + peluche', price:50000, desc:'Bouquet 55 Roses + peluche', img:'image (40).jpg'},
+      {id:115, title:'Bouquet 70 Roses + peluche + chocolate', price:65000, desc:'Bouquet 70 Roses + peluche + chocolate', img:'image (16).jpg'},
+      {id:117, title:'Bouquet 55 Roses', price:250000, desc:'Bouquet de 55 roses', img:'image (18).jpg'},
+      {id:118, title:'Bouquet 15 Roses', price:10000, desc:'Bouquet de 15 roses', img:'image (52).jpg'},
+      {id:119, title:'Bouquet 70 Roses', price:30000, desc:'Bouquet de 70 roses', img:'image (37).jpg'},
+      {id:120, title:'Bouquet 150 Roses', price:48000, desc:'Bouquet de 150 roses', img:'image (32).jpg'}, 
+
+      // Options accompagnées
+      {id:201, title:'Chocolate + Flowers', price:30000, desc:'Bouquet accompagné de chocolats', img:'image (6).jpg'},
+      {id:202, title:'Wine + Flowers', price:40000, desc:'Bouquet accompagné de vin', img:'image (4).jpg'},
+
+      // Services événement et décoration
+      {id:304, title:'welcome ', price:'Prix à discuter', desc:'accuillir les gens', img:'image (47).jpg'},
+      {id:305, title:'Birthday Decor', price:'Prix à discuter', desc:'Arrière-plan pour cérémonies', img:'image (49).jpg'},
+      {id:306, title:'Boys venetine package', price:'Prix à discuter', desc:'Boys venetine package', img:'image (41).jpg'}
+    ];
+
+    const cart = [];
+
+    function formatPrice(v){ 
+      if(typeof v === 'string') return v;
+      return new Intl.NumberFormat('fr-FR').format(v) + ' RWF' 
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = '';
+      products.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="product-img" style="background-image:url('${p.img}')"></div>
+          <div style="display:flex;flex-direction:column;height:100%">
+            <div style="display:flex;justify-content:space-between;align-items:start">
+              <div>
+                <div style="font-weight:800">${p.title}</div>
+                <div class="muted" style="margin-top:6px">${p.desc}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="price">${formatPrice(p.price)}</div>
+              <div class="small muted">prix indicatif</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <button class="btn btn-ghost" onclick="openQuick(${p.id})">Détail</button>
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">Ajouter au devis</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      })
+    }
+
+    function addToCart(id){
+      const prod = products.find(p=>p.id===id);
+      const existing = cart.find(i=>i.id===id);
+      if(existing){ existing.qty += 1 }
+      else cart.push({id:prod.id,title:prod.title,price:prod.price,img:prod.img,qty:1});
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateCartUI(){
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      const badge = document.getElementById('cart-count');
+      if(count>0){ badge.style.display='inline-block'; badge.textContent = count } else badge.style.display='none';
+
+      const list = document.getElementById('cart-items');
+      list.innerHTML = '';
+      cart.forEach(item=>{
+        const div = document.createElement('div'); div.className='cart-item';
+        div.style.marginBottom='10px';
+        div.innerHTML = `
+          <div class="cart-thumb" style="background-image:url('${item.img}')"></div>
+          <div style="flex:1">
+            <div style="font-weight:700">${item.title}</div>
+            <div class="small muted">${formatPrice(item.price)}</div>
+            <div class="qty" style="margin-top:6px">
+              <button onclick="changeQty(${item.id}, -1)" class="btn btn-ghost">-</button>
+              <div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08)">${item.qty}</div>
+              <button onclick="changeQty(${item.id}, 1)" class="btn btn-ghost">+</button>
+              <button onclick="removeItem(${item.id})" class="btn btn-ghost" style="margin-left:8px">Suppr</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+      const total = cart.reduce((s,i)=>s + (typeof i.price === 'number' ? i.price*i.qty : 0),0);
+      document.getElementById('cart-total').textContent = formatPrice(total);
+    }
+
+    function changeQty(id, delta){
+      const item = cart.find(i=>i.id===id); if(!item) return;
+      item.qty += delta; if(item.qty<=0) removeItem(id); updateCartUI();
+    }
+    function removeItem(id){ const idx = cart.findIndex(i=>i.id===id); if(idx!==-1) cart.splice(idx,1); updateCartUI(); }
+
+    function toggleCart(open){
+      const drawer = document.getElementById('cart');
+      if(open){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false') }
+      else { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true') }
+    }
+
+    document.getElementById('open-cart').addEventListener('click', ()=> toggleCart(true));
+
+    function openQuick(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      const quick = document.getElementById('quick');
+      document.getElementById('quick-media').style.backgroundImage = `url('${p.img}')`;
+      document.getElementById('quick-title').textContent = p.title + ' (ID #' + p.id + ')';
+      document.getElementById('quick-price').textContent = formatPrice(p.price);
+      document.getElementById('quick-desc').textContent = p.desc;
+      const addBtn = document.getElementById('quick-add');
+      addBtn.onclick = ()=>{ addToCart(p.id); quick.classList.remove('open'); quick.setAttribute('aria-hidden','true'); };
+      document.getElementById('quick-close').onclick = ()=>{ quick.classList.remove('open'); quick.setAttribute('aria-hidden','true'); };
+      quick.classList.add('open'); quick.setAttribute('aria-hidden','false');
+    }
+
+    document.getElementById('checkout').addEventListener('click', ()=>{
+      if(cart.length===0){ alert('Votre devis est vide') ; return }
+      // Ouvrir la modal d'identité centrée
+      const ident = document.getElementById('identity');
+      ident.classList.add('open'); ident.setAttribute('aria-hidden','false');
+    });
+
+    // Envoi depuis la MODAL identité
+    document.getElementById('confirm-send-identity').addEventListener('click', ()=>{
+      if(cart.length===0){ alert('Votre devis est vide') ; return }
+      const total = cart.reduce((s,i)=>s+(typeof i.price === 'number' ? i.price*i.qty : 0),0);
+      const name = (document.getElementById('cust-name').value||'').trim();
+      const phone = (document.getElementById('cust-phone').value||'').trim();
+      const email = (document.getElementById('cust-email').value||'').trim();
+      const country = (document.getElementById('cust-country').value||'').trim();
+      const city = (document.getElementById('cust-city').value||'').trim();
+      const district = (document.getElementById('cust-district').value||'').trim();
+      const avenue = (document.getElementById('cust-avenue').value||'').trim();
+      if(!name){ alert('Veuillez entrer votre nom'); return }
+      if(!/^\+?\d{9,15}$/.test(phone)){ alert('Veuillez entrer un numéro WhatsApp valide (ex: +2507########'); return }
+
+      const lines = cart.map(item=>{
+        const lineTotal = typeof item.price === 'number' ? item.price * item.qty : item.price;
+        return `#${item.id} - ${item.title} x${item.qty} = ${formatPrice(lineTotal)}`;
+      });
+      const locationBlock = [country?`Pays: ${country}`:'', city?`Ville: ${city}`:'', district?`Quartier: ${district}`:'', avenue?`Avenue: ${avenue}`:''].filter(Boolean).join('\n');
+      const message = `Nouvelle demande de devis\nClient: ${name}\nWhatsApp: ${phone}${email?`\nEmail: ${email}`:''}${locationBlock?`\n${locationBlock}`:''}\n\nArticles:\n` + lines.join('\n') + `\n\nTotal: ${formatPrice(total)}\n\nEnvoyé depuis le site MIMA FLOWER SERVICE ORGANIZE.`;
+
+      const businessNumber = '250791903407';
+      const url = 'https://wa.me/' + businessNumber + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank');
+
+      cart.length=0; updateCartUI(); toggleCart(false);
+      const ident = document.getElementById('identity');
+      ident.classList.remove('open'); ident.setAttribute('aria-hidden','true');
+    });
+
+    // Fermer la modal identité
+    document.getElementById('identity-close').addEventListener('click', ()=>{
+      const ident = document.getElementById('identity');
+      ident.classList.remove('open'); ident.setAttribute('aria-hidden','true');
+    });
+
+    function scrollToProducts(){ document.getElementById('produits').scrollIntoView({behavior:'smooth'}) }
+
+    // Search functionality
+    let searchOpen = false;
+    
+    function toggleSearch(){
+      const expanded = document.getElementById('search-expanded');
+      const toggle = document.getElementById('search-toggle');
+      
+      if(searchOpen){
+        expanded.classList.remove('open');
+        toggle.textContent = '🔍';
+        searchOpen = false;
+      } else {
+        expanded.classList.add('open');
+        toggle.textContent = '✕';
+        searchOpen = true;
+        // Focus on input when opened
+        setTimeout(() => document.getElementById('search-input').focus(), 100);
+      }
+    }
+    
+    function searchProduct(){
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      if(!query) return;
+      
+      // Search by ID, title, or price
+      const found = products.find(p => 
+        p.id.toString().includes(query) || 
+        p.title.toLowerCase().includes(query) || 
+        (typeof p.price === 'number' && p.price.toString().includes(query)) ||
+        (typeof p.price === 'string' && p.price.toLowerCase().includes(query))
+      );
+      
+      if(found){
+        // Close search
+        toggleSearch();
+        // Scroll to products section first
+        document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+        // Then open quick view after a short delay
+        setTimeout(() => openQuick(found.id), 500);
+        // Clear search input
+        document.getElementById('search-input').value = '';
+      } else {
+        alert('Aucun produit trouvé pour "' + query + '"');
+      }
+    }
+
+    // Search event listeners
+    document.getElementById('search-toggle').addEventListener('click', toggleSearch);
+    document.getElementById('search-btn').addEventListener('click', searchProduct);
+    document.getElementById('search-input').addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') searchProduct();
+    });
+    
+    // Close search when clicking outside
+    document.addEventListener('click', (e) => {
+      const searchContainer = document.querySelector('.search-container');
+      if(searchOpen && !searchContainer.contains(e.target)){
+        toggleSearch();
+      }
+    });
+
+    renderProducts();
+
+    // Hero gallery: images/videos list (add your files here)
+    const heroMedia = [
+'image (2).jpg',
+'video (1).mp4',
+'image (3).jpg',
+'image (4).jpg',
+'image (5).jpg',
+'video (2).mp4',
+'image (6).jpg',
+'image (7).jpg',
+'image (8).jpg',
+'video (3).mp4',
+'image (9).jpg',
+'image (10).jpg',
+'image (11).jpg',
+'video (4).mp4',
+'image (12).jpg',
+'image (13).jpg',
+'image (14).jpg',
+'video (5).mp4',
+'image (15).jpg',
+'image (16).jpg',
+'image (17).jpg',
+'video (6).mp4',
+'image (18).jpg',
+'image (19).jpg',
+'image (20).jpg',
+'video (7).mp4',
+'image (21).jpg',
+'image (22).jpg',
+'image (23).jpg',
+'video (8).mp4',
+'image (24).jpg',
+'image (25).jpg',
+'image (26).jpg',
+'video (9).mp4',
+'image (27).jpg',
+'image (28).jpg',
+'image (29).jpg',
+'video (10).mp4',
+'image (30).jpg',
+'image (31).jpg',
+'image (32).jpg',
+'video (11).mp4',
+'image (33).jpg',
+'image (34).jpg',
+'image (35).jpg',
+'video (12).mp4',
+'image (36).jpg',
+'image (37).jpg',
+'image (38).jpg',
+'video (13).mp4',
+'image (39).jpg',
+'image (40).jpg',
+'image (41).jpg',
+'video (14).mp4',
+'image (42).jpg',
+'image (43).jpg',
+'image (44).jpg',
+'video (15).mp4',
+'image (45).jpg',
+'image (46).jpg',
+'image (47).jpg',
+'video (16).mp4',
+'image (48).jpg',
+'image (49).jpg',
+'image (50).jpg',
+'video (17).mp4',
+'image (51).jpg',
+'image (52).jpg',
+'image (53).jpg',
+'video (18).mp4',
+'image (54).jpg',
+'image (55).jpg',
+'image (56).jpg',
+'video (19).mp4',
+'image (57).jpg',
+'image (58).jpg',
+'image (59).jpg',
+'video (20).mp4',
+'image (60).jpg',
+'image (61).jpg',
+'image (62).jpg',
+'video (21).mp4',
+'image (63).jpg',
+'image (64).jpg',
+'image (63).jpg',
+'image (64).jpg',
+'image (65).jpg',
+'image (66).jpg',
+'image (67).jpg',
+'image (68).jpg',
+'image (69).jpg',
+'image (70).jpg',
+'image (71).jpg',
+'image (72).jpg',
+'image (73).jpg',
+'image (74).jpg',
+'image (75).jpg',
+'image (76).jpg',
+'image (77).jpg',
+'image (78).jpg',
+'image (79).jpg',
+'image (80).jpg',
+'image (81).jpg',
+'image (82).jpg',
+'image (83).jpg',
+'image (84).jpg',
+'image (85).jpg',
+'image (86).jpg',
+'image (87).jpg',
+'image (88).jpg',
+'image (89).jpg',
+'image (90).jpg',
+'image (91).jpg',
+'image (92).jpg',
+'image (93).jpg',
+'image (94).jpg',
+'image (95).jpg',
+'image (96).jpg',
+'image (97).jpg',
+'image (98).jpg',
+'image (99).jpg',
+'image (100).jpg',
+'image (101).jpg',
+'image (102).jpg',
+'image (103).jpg',
+'image (104).jpg',
+'image (105).jpg',
+'image (106).jpg',
+'image (107).jpg',
+'image (108).jpg',
+'image (109).jpg',
+'image (110).jpg',
+'image (111).jpg',
+'image (112).jpg',
+'image (113).jpg',
+'image (114).jpg',
+'image (115).jpg',
+'image (116).jpg',
+'image (117).jpg',
+'image (118).jpg',
+'image (119).jpg',
+'image (120).jpg',
+'image (121).jpg',
+'image (122).jpg',
+'image (123).jpg',
+'image (124).jpg',
+'image (125).jpg',
+'image (126).jpg',
+'image (127).jpg',
+'image (128).jpg',
+'video (22).mp4',
+'video (23).mp4',
+'video (24).mp4',
+'video (25).mp4',
+'video (26).mp4',
+'video (27).mp4',
+'video (28).mp4',
+'video (29).mp4',
+'video (30).mp4',
+'video (31).mp4',
+'video (32).mp4',
+'video (33).mp4',
+'video (34).mp4',
+'video (35).mp4',
+'video (36).mp4',
+'video (37).mp4',
+'video (38).mp4',
+'video (39).mp4',
+'video (40).mp4',
+'video (41).mp4',
+'video (42).mp4',
+'video (43).mp4',
+'video (44).mp4',
+'video (45).mp4',
+'video (46).mp4',
+'video (47).mp4',
+'video (48).mp4',
+'video (49).mp4',
+'video (50).mp4',
+'video (51).mp4',
+'video (52).mp4',
+
+
+      // Exemples vidéo: 'video1.mp4', 'video2.mp4'
+    ];
+
+    function showHero(index){
+      const slot = document.getElementById('hero-media-slot');
+      if(!slot) return;
+      const src = heroMedia[index % heroMedia.length];
+      const isVideo = /\.mp4$/i.test(src);
+      slot.innerHTML = isVideo
+        ? `<video src="${src}" autoplay muted loop playsinline></video>`
+        : `<img src="${src}" alt="MIMA hero" />`;
+    }
+
+    let heroIndex = Math.floor(Math.random()*Math.max(1, heroMedia.length));
+    showHero(heroIndex);
+    let heroTimer = setInterval(()=>{ heroIndex = (heroIndex+1)%heroMedia.length; showHero(heroIndex); }, 6000);
+    document.getElementById('hero-next').addEventListener('click', ()=>{ heroIndex = (heroIndex+1)%heroMedia.length; showHero(heroIndex); resetHeroTimer(); });
+    document.getElementById('hero-prev').addEventListener('click', ()=>{ heroIndex = (heroIndex-1+heroMedia.length)%heroMedia.length; showHero(heroIndex); resetHeroTimer(); });
+    function resetHeroTimer(){ clearInterval(heroTimer); heroTimer = setInterval(()=>{ heroIndex = (heroIndex+1)%heroMedia.length; showHero(heroIndex); }, 6000); }
+  </script>
+</body>
+</html>
